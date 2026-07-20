@@ -1,0 +1,9 @@
+ /*main css file hai , jo ki pure css ke andar kaam karta hain  */
+@import "tailwindcss";
+*{
+    scrollbar-width: none;
+    -ms-overflow-style:none
+}
+*::-webkit-scrollbar{
+    display:none
+}

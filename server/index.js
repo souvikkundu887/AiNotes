@@ -16,7 +16,7 @@ dotenv.config()
 const app = express() 
 const port = process.env.PORT || 8000
 app.use(cors({
-    origin: "http://localhost:5173", // frontend URL
+    origin: "https://ainotesclient-gnav.onrender.com", // frontend URL
     credentials: true
 }))
 app.post("/api/credit/webhook",express.raw({type:"application/json"}),stripeWebhook)

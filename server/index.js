@@ -29,10 +29,10 @@ app.use("/api/notes", notesRoute)
 app.use("/api/pdf", pdfRoute)
 app.use("/api/credit", creditRoute)
 app.get("/", (req, res) => {
-    res.json({ message: "Examnotes ai baackend running" })
+    res.json({ message: "Examnotes ai baackend running" }) 
 })
 connectDb().then(() => {
     app.listen(port, () => {
-        console.log(`server running on ${port}`)  
+        console.log(`server running on ${port}`)   
     })
 })    

@@ -54,7 +54,7 @@ export const createCreditsOrder = async (req, res) => {
 }
 
 export const stripeWebhook = async (req, res) => {
-    const sign = req.header["stripe-signature"]
+    const sign = req.headers["stripe-signature"]
     let event;
 
     try {
@@ -69,7 +69,8 @@ export const stripeWebhook = async (req, res) => {
     }
 
     if (event.type === "checkout.session.completed") {
-        const session = event.data.object
+        try{
+          const session = event.data.object
 
         const userId = session.metadata.userId
         const creditsToadd = Number(session.metadata.credits)
@@ -81,7 +82,10 @@ export const stripeWebhook = async (req, res) => {
         const user = await User.findByIdAndUpdate(userId, {
             $inc: { credits: creditsToadd },
             $set: { isCreditAvailable: true }
-        }, { new: true })
+        }, { new: true })  
+        }catch(err){
+              console.log(err);
+        }
     }
 
     res.json({

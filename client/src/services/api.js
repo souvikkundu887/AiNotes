@@ -1,7 +1,6 @@
 import axios from "axios"
 import { setUserData } from "../redux/userSlice"
 export const getCurrentUser = async (dispatch) => {
-    (`${import.meta.env.VITE_SERVER_URL}/user/getuser`)
     try {
         const res = await axios.get(`${import.meta.env.VITE_SERVER_URL}/user/getuser`, { withCredentials: true })
         dispatch(setUserData(res.data))

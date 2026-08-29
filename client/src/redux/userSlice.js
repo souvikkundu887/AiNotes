@@ -10,11 +10,10 @@ const userSlice = createSlice({
 
     reducers: {
         setUserData: (state, action) => {
-            (action.payload)
             state.userData = action.payload
         },
         setCredits: (state, action) => {
-            (action.payload)
+            
             if (state.userData)
                 state.userData.credits = action.payload
             return

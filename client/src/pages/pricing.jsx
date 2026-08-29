@@ -115,7 +115,7 @@ function Pricingcard({
 
     const isSelected = selectedPrice === amount
     const isPayingThisCard = paying && payingamount === amount
-    (isSelected)
+ 
     
     return <>
         <motion.div
